@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import logger from '../lib/Utils/logger.js'
 import { _reloadProto } from './WAProtoCompile.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -41,10 +40,8 @@ export const WAProtoReady = fetch('https://web.whatsapp.com/sw.js', {
         const revision = parseInt(match[1], 10)
         if (isNaN(revision)) throw new Error(`[WAProto] client_revision is NaN: ${match[1]}`)
         _versionCache = [2, 3000, revision]
-        logger.info(`[WAProto] WA version: ${_versionCache.join('.')}`)
     })
     .catch(err => {
-        logger.warn(`[WAProto] Version fetch failed: ${err.message}`)
     })
 
 export function getWAVersion() {
